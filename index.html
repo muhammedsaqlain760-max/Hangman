@@ -1,0 +1,92 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game Javascript</title>
+    <title>Styled Video</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <script src="scripts/Word-list.js" defer></script>
+    <script src="scripts/script.js" defer></script>>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div class="start-screen active" id="start-screen">
+        <video class="background-video" autoplay muted loop>
+            <source src="video/space.mp4" type="video/mp4">
+        </video>    
+        <h1>Welcome to Hangman</h1>
+        <button id="start-btn">Start Game</button>
+    </div>
+    <script>
+        // Start Screen: go to difficultu screen
+        document.getElementById("start-btn").addEventListener("click", function () {
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("difficulty-screen").classList.remove("hidden");
+        });
+
+    </script>
+
+    <!-- Difficulty Selection Screen  -->
+    <div class="difficulty-screen hidden" id="difficulty-screen">
+        <video class="background-video" autoplay muted loop>
+            <source src="video/space.mp4" type="video/mp4">
+        </video>
+        <button class="level-btn" data-level="History">Normal</button>
+        <button class="level-btn" data-level="History">Easy</button>
+        <button class="level-btn" data-level="History">Hard</button>
+    </div>
+    <script>
+        
+        // Difficulty selection: go to game screen
+        document.querySelectorAll(".level-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                const selectedLevel = this.dataset.level;
+                localStorage.setItem("difficulty", selectedLevel);
+
+                document.getElementById("difficulty-screen").classList.add("hidden");
+                document.getElementById("game-container").classList.add("active");
+
+                if (typeof startGame === "function") {
+                    startGame(difficulty);
+                }
+            });
+        });
+         // Back button: return to difficulty screen
+    document.querySelector(".back-button").addEventListener("click", () => {
+      document.getElementById("game-container").classList.add("hidden");
+      document.getElementById("difficulty-screen").classList.remove("hidden");
+    });
+    </script>
+    
+    <!-- Game Modal -->
+    <div class="game-modal">
+        <div class="content">
+            <img src="#" alt="gif">
+            <h4>Game Over!</h4>
+            <p>The correct word was: <b>saqlain</b></p>
+            <button class="play-again">Play Again</button>
+            <button class="next">Next</button>
+        </div>
+    </div>
+    <!-- Game Container -->
+  <div class="container game-screen hidden" id="game-container">
+            <button class="back-button">← Back</button>
+        <div class="hangman-box"> 
+            <img src="#" draggable="false" alt="hangman-img">
+        </div>
+        <div class="game-box">
+            <video class="background-video" autoplay muted loop>
+                <source src="video/space.mp4" type="video/mp4">
+            </video>
+            <ul class="word-display"></ul>
+            <h4 class="hint-text">Hint: <b></b></h4>
+            <h4 class="guesses-text">Incorrect guesses: <b> 0 / 6 </b></h4>
+            <div class="keyboard"></div>   
+        </div>
+    </div>
+    
+    
+</body>
+</html>
